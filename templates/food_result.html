@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результат анализа</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .result-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .food-image { max-width: 300px; border-radius: 10px; }
+        .calories { font-size: 28px; color: #e74c3c; font-weight: bold; margin: 10px 0; }
+        .confidence { color: #27ae60; font-weight: bold; }
+        .back-btn { background: #3498db; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🔍 Результат анализа еды</h1>
+
+    {% if error %}
+    <div style="color: red; padding: 20px; background: #ffeaa7;">
+        <strong>Ошибка:</strong> {{ error }}
+    </div>
+    {% else %}
+    <div class="result-card">
+        <img src="{{ image_url }}" alt="Загруженное изображение" class="food-image">
+
+        <h2>🍴 {{ class_name }}</h2>
+
+        <div class="calories">🔥 {{ calories }} ккал</div>
+
+        <p><strong>Уверенность:</strong> <span class="confidence">{{ confidence }}%</span></p>
+        <p><strong>Калорийность:</strong> {{ calories_per_100g }} ккал/100г</p>
+        <p><strong>Примерный вес:</strong> {{ estimated_weight }}г</p>
+
+        <h3>Другие возможные варианты:</h3>
+        <ul>
+        {% for pred in all_predictions %}
+            <li>{{ pred.name }}: {{ pred.prob }}% ({{ pred.calories }} ккал/100г)</li>
+        {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <br>
+    <a href="/" class="back-btn">← Назад</a>
+</body>
+</html>

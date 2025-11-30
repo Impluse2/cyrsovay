@@ -1,0 +1,66 @@
+# PyCharm
+.idea/
+*.iml
+*.ipr
+*.iws
+modules.xml
+
+# Food-101 dataset (большие файлы)
+food-101/
+__MACOSX/
+
+# Virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data files
+static/uploads/
+static/reports/
+*.pth
+*.h5
+*.pkl
+*.joblib
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models (большие файлы)
+models/
+*.tar.gz
+
+# Jupyter
+.ipynb_checkpoints
+
+# Environment variables
+.env
+
+/food-101

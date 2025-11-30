@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Classification - Определение блюд и калорий</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .upload-area { border: 2px dashed #ccc; padding: 40px; text-align: center; margin: 20px 0; }
+        .result { margin-top: 20px; padding: 20px; background: #f5f5f5; }
+        .calories { font-size: 24px; color: #e74c3c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>🍽️ Food Classification</h1>
+    <p>Загрузите изображение еды для определения блюда и расчета калорий</p>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+        <div class="upload-area">
+            <input type="file" name="file" accept="image/*" required>
+            <br><br>
+            <button type="submit">Анализировать изображение</button>
+        </div>
+    </form>
+
+    {% if not model_loaded %}
+    <div style="color: red;">
+        Модель не загружена. Сначала обучите модель.
+    </div>
+    {% endif %}
+</body>
+</html>
